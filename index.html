@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>سرّ نابلس | رحلة في البلدة القديمة في نابلس</title>
-<meta name="claude:search" content="لعبة مغامرات ثلاثية الأبعاد في البلدة القديمة في نابلس. يمشي اللاعب من برج الساعة عبر سوق خان التجار وطريق المسرح الروماني حتى الجامع الكبير، ويحل مهمات وأسئلة عن تاريخ المدينة. 3D Arabic exploration game, old city of Nablus.">
+<title>سرّ النجمة | رحلة في البلدة القديمة في نابلس</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
@@ -158,6 +157,19 @@ a{color:#17644b}
  bottom:16px;left:16px;
  font-size:12px;
  line-height:1.8
+}
+#turnBtn{
+ position:absolute;
+ left:50%;bottom:16px;
+ transform:translateX(-50%);
+ pointer-events:auto;
+ background:#103d35e6;
+ color:#fff1cc;
+ border:2px solid #dbb76e;
+ border-radius:14px;
+ padding:8px 18px;
+ font-size:16px;
+ z-index:6
 }
 #prompt{
  position:absolute;
@@ -367,7 +379,7 @@ a{color:#17644b}
 }
 @media(pointer:coarse){
  #touch{display:block}
- #bag,#help{display:none}
+ #bag,#help,#turnBtn{display:none}
  #map{width:86px;height:115px;bottom:190px}
 }
 @media(max-height:500px){
@@ -393,14 +405,14 @@ a{color:#17644b}
 <div>
 <div style="font-size:75px">✦</div>
 جارٍ بناء البلدة القديمة في نابلس...
-<br><small>NABLUS SECRET</small>
+<br><small>SECRET OF THE STAR</small>
 </div>
 </div>
 
 <div id="hud">
 <div id="brand" class="glass">
-✦ سرّ نابلس
-<small>NABLUS SECRET</small>
+✦ سرّ النجمة
+<small>SECRET OF THE STAR</small>
 </div>
 
 <div id="score" class="glass"></div>
@@ -416,7 +428,8 @@ a{color:#17644b}
 <canvas id="map" width="260" height="340"></canvas>
 
 <div id="help" class="glass">
-W S — تقدم وتراجع<br>
+W — تقدّم، S — استدر للخلف<br>
+R — لفّ الوجه والكاميرا للخلف<br>
 A D — الحركة الجانبية<br>
 Shift — الركض<br>
 E — التفاعل<br>
@@ -429,6 +442,7 @@ Esc — الإعدادات<br>
 </div>
 
 <div id="prompt"></div>
+<button id="turnBtn" title="لفّ الوجه للخلف (R)">🔄 لفّ للخلف</button>
 </div>
 
 <div id="touch">
@@ -444,6 +458,7 @@ Esc — الإعدادات<br>
 <button id="bookBtn">📒</button>
 <button id="pauseBtn">☰</button>
 <button id="viewBtn">👁</button>
+<button id="turnTouch">🔄</button>
 <button data-key="ShiftLeft">🏃</button>
 <button id="hintBtn">💡</button>
 <button id="interactBtn" class="action">E</button>
@@ -3887,7 +3902,7 @@ const missions=[
   fact:'الرواية الشفوية مصدر لفهم تفاصيل الحياة اليومية التي لا تسجلها الوثائق دائماً، مثل أسماء الدكاكين والعادات والمهن في أسواق نابلس. يقارن الباحث بين شهادات السكان والصور والسجلات، لأن الذاكرة الفردية قد تختلف من شخص إلى آخر.',
   question:'كيف نتحقق من رواية تاريخية شفوية؟',
   answers:['نقارنها بمصادر أخرى','نقبلها دون تدقيق','نتجاهل الصور والسجلات'],
-  correct:0,tip:'اسأل عن سكان البيت والرسائل وترتيب الأدلة.'
+  correct:0,tip:'اسأل عن صاحب البيت، وعن الصندوق المقفول، وعن ترتيب الأرقام.'
  },
  {
   key:'room',chapter:CH1,s:118,icon:'🔐',name:'الغرفة السرية',
@@ -3923,7 +3938,7 @@ const missions=[
   fact:'اشتهرت نابلس منذ قرون بصناعة الصابون من زيت الزيتون. يُطبخ الصابون في قدور كبيرة، ثم يُفرد على أرض المصبنة ليجف، ويُقطَّع قطعاً تُختم بختم المصبنة، وتُرص بعدها في أبراج مخروطية تُسمى «التنانير» حتى تجف أسابيع.',
   question:'ما المادة الأساسية في الصابون النابلسي؟',
   answers:['البلاستيك','زيت الزيتون','الرمل'],
-  correct:1,tip:'اضغط عندما يدخل المؤشر المنطقة الخضراء.'
+  correct:1,tip:'اتبع تعليمات كل مرحلة: حرّك الحلّة، افرد الصابون، قطّعه، اختمه، ثم ابنِ التنور.'
  },
  {
   key:'photo',chapter:CH2,s:CH-2,icon:'📷',name:'المصور التاريخي',
@@ -4398,8 +4413,8 @@ function startScreen(){
 
  panel(`
  <div class="icon">🌟</div>
- <h1>سرّ نابلس</h1>
- <div class="english">NABLUS SECRET</div>
+ <h1>سرّ النجمة</h1>
+ <div class="english">SECRET OF THE STAR</div>
  <h2>رحلة في البلدة القديمة في نابلس</h2>
 
  <p>من برج الساعة إلى الجامع الكبير، اكتشف حكايات سوق خان التجار
@@ -4455,7 +4470,8 @@ function startScreen(){
   <div class="icon">🎮</div>
   <h2>طريقة اللعب</h2>
   <div class="note">
-  W و S — تقدم وتراجع<br>
+  W — تقدّم، S — استدر للخلف وامشِ<br>
+  R أو زر 🔄 — لفّ الوجه والكاميرا للخلف<br>
   A و D — حركة جانبية<br>
   Shift — ركض<br>
   E — تفاعل مع المعلم<br>
@@ -4465,7 +4481,7 @@ function startScreen(){
   M — الخريطة<br>
   Esc — الإعدادات
   </div>
-  <p>على الهاتف استخدم أزرار الاتجاهات واسحب الشاشة للنظر حولك.</p>
+  <p>على الهاتف استخدم أزرار الاتجاهات واسحب الشاشة للنظر حولك، واضغط 🔄 لتلفّ للخلف.</p>
   <div class="history">
   بعد كل لعبة اقرأ المعلومة التاريخية وأجب عن السؤال
   لتحصل على ختم المحطة.
@@ -4942,18 +4958,18 @@ function timeGame(){
 
 function interview(){
  const questions=[
-  ['من كان يسكن البيت؟','عائلة تاجر نابلسي كان يسافر مع القوافل إلى الشام.',true],
-  ['أين احتفظت العائلة بأوراقها؟','في غرفة قديمة فوق الدكان، بين الصور والدفاتر.',true],
-  ['كيف رتبوا مقتنياتهم؟','الصورة أولاً، ثم الرسالة، ثم المفتاح النحاسي.',true],
-  ['ما الصناعة المشهورة هنا؟','من أشهرها صناعة الصابون من زيت الزيتون.',false],
-  ['كيف كانت الحياة في السوق؟','كان السوق يجمع التجار والحرفيين وأهل البلد.',false]
+  ['لمين كان البيت القديم؟','كان بيت سيدي، تاجر نابلسي يسافر مع القوافل إلى الشام. البيت قدّام على نفس الشارع.',true],
+  ['كيف بينفتح الصندوق المقفول؟','سيدي قفله برمز من ثلاثة أرقام، وكتب كل رقم على غرض: صورة العيلة، ورسالة قديمة، والمفتاح النحاسي.',true],
+  ['بأي ترتيب بنقرأ الأرقام؟','زي ما كان يوصّي سيدي: الصورة أول إشي، بعدين الرسالة، وآخر إشي المفتاح.',true],
+  ['شو أشهر صنعة بنابلس؟','من أشهرها صناعة الصابون من زيت الزيتون.',false],
+  ['كيف كانت الحياة بالسوق زمان؟','كان السوق يجمع التجار والحرفيين وأهل البلد.',false]
  ];
 
  mini('🎙️ مقابلة أهل البلد',
  'استمع إلى أم خليل واجمع ثلاثة أدلة. الحوار تمثيل قصصي وليس شهادة تاريخية مسجلة.',
  `
  <div class="stats"><span>👵 أم خليل</span><span id="count">0/3</span></div>
- <div id="dialogue" class="note">أهلاً وسهلاً يا حبيبي! شو حابب تعرف؟</div>
+ <div id="dialogue" class="note">أهلاً وسهلاً يا حبيبي! أنا أم خليل. ببيت سيدي القديم في صندوق مقفول من زمان، وما حدا عرف يفتحه. شو حابب تعرف؟</div>
  <button id="listen">🔊 استمع</button>
  ${questions.map((a,i)=>`
  <button class="option" data-q="${i}">${a[0]}</button>`).join('')}
@@ -5100,59 +5116,340 @@ function junctionGame(){
 
 function craftGame(){
  mini('🧼 مصبنة نابلس',
- 'اضغط عندما يدخل المؤشر المنطقة الخضراء. كل مرحلة خطوة من صناعة الصابون النابلسي.',
+ 'اصنع الصابون النابلسي بيديك: خمس مراحل، ولكل مرحلة حركة مختلفة.',
  `
  <div class="stats"><span id="craftStage">طبخ زيت الزيتون</span>
  <span id="craftCount">0/5</span></div>
- <div class="board"><canvas id="craft" width="800" height="300"></canvas></div>
- <button id="carve" class="gold">إنجاز المرحلة</button>
+ <div class="note" id="craftTask"></div>
+ <div class="board"><canvas id="craft" width="800" height="360" style="touch-action:none;cursor:pointer"></canvas></div>
  `);
 
- const stages=[
+ const expert=state.level==='expert';
+ const canvas=$('craft'),c=canvas.getContext('2d');
+ const id=modalId;
+
+ const names=[
   'طبخ زيت الزيتون','فرد الصابون على الأرض','تقطيع القوالب',
   'ختم القطع','بناء التنانير للتجفيف'
  ];
+ const tasks=[
+  '🥄 ضع المؤشر داخل الحلّة واسحبه بحركة دائرية لتحريك الزيت حتى ينضج الصابون.',
+  '🧹 اسحب فوق أرض المصبنة لفرد الصابون الساخن حتى تغطيها كلها.',
+  '🔪 اسحب السكين على كل خط متقطع من أوله إلى آخره.',
+  '🔖 اضغط بسرعة على القطعة المضيئة لختمها بختم المصبنة.',
+  '🗼 اضغط لإسقاط صف الصابون فوق الصف الذي تحته بدقة، وابنِ التنور.'
+ ];
 
- const c=$('craft').getContext('2d');
- const id=modalId;
- let done=0,cursor=0,center=400;
- const zone=state.level==='expert'?48:78;
+ // أرض المصبنة
+ const FX=100,FY=70,FW=600,FH=230;
+ const COLS=16,ROWS=6;
+ const PC=6,PR=3; // قطع الصابون بعد التقطيع
+ const potX=400,potY=200,potR=125;
 
- function draw(){
+ const stirGoal=TAU*(expert?6:4);
+ const spreadGoal=expert?.95:.85;
+ const cutTol=expert?12:22;
+ const stampGoal=expert?9:6;
+ const stampTime=expert?.85:1.35;
+ const LAYERS=6;
+
+ let stage=0,drag=null,last=null,pointer=null;
+ let stir=0,cells=[],guides=[],cutLine=null;
+ let stamped=[],stampCount=0,glow=-1,glowT=0;
+ let tower=[],slider=null,falling=null;
+ let lastT=performance.now(),finished=false;
+
+ function setStage(n){
+  stage=n;drag=null;last=null;cutLine=null;
+  $('craftCount').textContent=n+'/5';
+  $('craftStage').textContent=names[n]||'صابون جاهز';
+  $('craftTask').textContent=tasks[n]||'';
+
+  if(n===0)stir=0;
+  if(n===1)cells=new Array(COLS*ROWS).fill(false);
+  if(n===2)guides=[
+   ...Array.from({length:PC-1},(_,i)=>({v:true,p:FX+FW*(i+1)/PC,done:false})),
+   ...Array.from({length:PR-1},(_,i)=>({v:false,p:FY+FH*(i+1)/PR,done:false}))
+  ];
+  if(n===3){stamped=new Array(PC*PR).fill(false);stampCount=0;pickGlow()}
+  if(n===4){tower=[{x:400,w:330}];newSlider()}
+
+  if(n===5&&!finished){
+   finished=true;
+   solved('تعرفت على مراحل صناعة الصابون النابلسي.');
+  }
+ }
+
+ function next(text){
+  noise(.15,.1,830);tone(420+stage*70);
+  message(text,true);
+  setStage(stage+1);
+ }
+
+ // ---------- أدوات الرسم ----------
+ function floor(){
+  c.fillStyle='#d8c7a3';c.fillRect(0,0,800,360);
+  c.strokeStyle='#b79f7655';c.lineWidth=1;
+  for(let x=0;x<800;x+=50){c.beginPath();c.moveTo(x,0);c.lineTo(x,360);c.stroke()}
+  for(let y=0;y<360;y+=50){c.beginPath();c.moveTo(0,y);c.lineTo(800,y);c.stroke()}
+ }
+
+ function bar(value){
+  rect(c,150,326,500,20,10,'#5e432a');
+  rect(c,150,326,Math.max(14,500*clamp(value,0,1)),20,10,'#62b46c');
+ }
+
+ function piece(px,py){
+  return {x:FX+FW*px/PC,y:FY+FH*py/PR,w:FW/PC,h:FH/PR};
+ }
+
+ function pickGlow(){
+  const free=stamped.map((s,i)=>s?-1:i).filter(i=>i>=0&&i!==glow);
+  glow=free[Math.floor(Math.random()*free.length)];
+  glowT=stampTime;
+ }
+
+ function newSlider(){
+  const top=tower[tower.length-1];
+  const w=Math.min(top.w,330-tower.length*42);
+  slider={x:w/2+60,w,dir:1,speed:(expert?300:200)+tower.length*25};
+ }
+
+ // ---------- الرسم ----------
+ function draw(now){
   if(id!==modalId)return;
+  const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
+  floor();
 
-  c.fillStyle='#c9a775';c.fillRect(0,0,800,300);
-  for(let y=0;y<300;y+=14){
-   c.strokeStyle='#835a3455';c.beginPath();c.moveTo(0,y);
-   c.bezierCurveTo(200,y+20,500,y-18,800,y);c.stroke();
+  if(stage===0){
+   // نار تحت الحلّة
+   for(let i=0;i<7;i++){
+    const fx=potX-120+i*40,h=30+12*Math.sin(now*.012+i*1.7);
+    c.fillStyle=i%2?'#f39a2b':'#e5582a';
+    c.beginPath();c.moveTo(fx-16,345);c.lineTo(fx,345-h-20);c.lineTo(fx+16,345);c.fill();
+   }
+   c.fillStyle='#5a5f63';c.beginPath();c.ellipse(potX,potY,potR+18,potR*.62+14,0,0,TAU);c.fill();
+   const ready=clamp(stir/stirGoal,0,1);
+   const r=Math.round(150+ready*85),g=Math.round(150+ready*70),b=Math.round(40+ready*120);
+   c.fillStyle=`rgb(${r},${g},${b})`;
+   c.beginPath();c.ellipse(potX,potY,potR,potR*.62,0,0,TAU);c.fill();
+   // دوامة
+   c.strokeStyle='#ffffff55';c.lineWidth=4;
+   for(let k=0;k<3;k++){
+    c.beginPath();
+    c.ellipse(potX,potY,30+k*30,(30+k*30)*.62,0,stir+k,stir+k+2);
+    c.stroke();
+   }
+   // فقاعات
+   for(let i=0;i<8;i++){
+    const a=i*.8+now*.001,rr=(i*23)%95;
+    c.fillStyle='#ffffff66';
+    c.beginPath();c.arc(potX+Math.cos(a)*rr,potY+Math.sin(a)*rr*.6,4+(i%3)*2,0,TAU);c.fill();
+   }
+   if(pointer){
+    c.font='46px Arial';c.textAlign='center';c.textBaseline='middle';
+    c.fillText('🥄',pointer.x,pointer.y);
+   }
+   bar(ready);
   }
 
-  c.font='80px Arial';c.textAlign='center';
-  c.fillText(['🫒','🔥','🧼','🔖','🗼'][done]||'⭐',400,110);
+  if(stage===1){
+   rect(c,FX-10,FY-10,FW+20,FH+20,8,'#9c8a68');
+   const cw=FW/COLS,ch=FH/ROWS;
+   cells.forEach((on,i)=>{
+    const x=FX+(i%COLS)*cw,y=FY+Math.floor(i/COLS)*ch;
+    c.fillStyle=on?'#f4ead0':'#c9b68f';
+    c.fillRect(x,y,cw+1,ch+1);
+   });
+   c.font='46px Arial';c.textAlign='center';c.textBaseline='middle';
+   if(pointer)c.fillText('🧹',pointer.x,pointer.y);
+   bar(cells.filter(Boolean).length/cells.length/spreadGoal);
+  }
 
-  rect(c,50,178,700,65,12,'#62462c');
-  rect(c,center-zone,183,zone*2,55,10,'#62b46c');
+  if(stage===2||stage===3){
+   rect(c,FX-10,FY-10,FW+20,FH+20,8,'#9c8a68');
+   c.fillStyle='#f4ead0';c.fillRect(FX,FY,FW,FH);
+  }
 
-  cursor=400+330*Math.sin(
-   performance.now()*.0027*(1+done*.08)
-  );
+  if(stage===2){
+   guides.forEach(g=>{
+    c.strokeStyle=g.done?'#7a5b3a':'#b0476a';
+    c.lineWidth=g.done?5:3;
+    c.setLineDash(g.done?[]:[12,10]);
+    c.beginPath();
+    if(g.v){c.moveTo(g.p,FY);c.lineTo(g.p,FY+FH)}
+    else{c.moveTo(FX,g.p);c.lineTo(FX+FW,g.p)}
+    c.stroke();
+   });
+   c.setLineDash([]);
+   if(cutLine){
+    c.strokeStyle='#2c5f8a';c.lineWidth=4;
+    c.beginPath();c.moveTo(cutLine.x1,cutLine.y1);c.lineTo(cutLine.x2,cutLine.y2);c.stroke();
+   }
+   if(pointer){
+    c.font='42px Arial';c.textAlign='center';c.textBaseline='middle';
+    c.fillText('🔪',pointer.x,pointer.y);
+   }
+   bar(guides.filter(g=>g.done).length/guides.length);
+  }
 
-  c.fillStyle='#fff1bb';c.fillRect(cursor-5,162,10,96);
+  if(stage===3){
+   glowT-=dt;
+   if(glowT<=0){message('فاتتك القطعة! راقب القطعة التالية.');pickGlow()}
+   for(let i=0;i<PC*PR;i++){
+    const p=piece(i%PC,Math.floor(i/PC));
+    rect(c,p.x+4,p.y+4,p.w-8,p.h-8,6,i===glow?'#ffe38a':'#efe2c0');
+    c.strokeStyle='#a68b5e';c.lineWidth=2;c.strokeRect(p.x+4,p.y+4,p.w-8,p.h-8);
+    if(stamped[i]){
+     c.strokeStyle='#8a3d2b';c.lineWidth=3;
+     c.beginPath();c.arc(p.x+p.w/2,p.y+p.h/2,22,0,TAU);c.stroke();
+     c.fillStyle='#8a3d2b';c.font='bold 15px Arial';c.textAlign='center';c.textBaseline='middle';
+     c.fillText('نابلس',p.x+p.w/2,p.y+p.h/2);
+    }
+    if(i===glow){
+     c.strokeStyle='#e6a000';c.lineWidth=4+2*Math.sin(now*.02);
+     c.strokeRect(p.x+4,p.y+4,p.w-8,p.h-8);
+    }
+   }
+   bar(stampCount/stampGoal);
+  }
+
+  if(stage===4){
+   const H=34,base=300;
+   c.fillStyle='#9c8a68';c.fillRect(150,base,500,12);
+   tower.forEach((t,i)=>{
+    const y=base-(i+1)*H;
+    for(let x=t.x-t.w/2;x<t.x+t.w/2-1;x+=26){
+     rect(c,x+2,y+3,Math.min(24,t.x+t.w/2-x-2),H-6,4,i?'#efe2c0':'#d8c49b');
+    }
+   });
+   if(slider){
+    slider.x+=slider.dir*slider.speed*dt;
+    if(slider.x>740-slider.w/2){slider.x=740-slider.w/2;slider.dir=-1}
+    if(slider.x<60+slider.w/2){slider.x=60+slider.w/2;slider.dir=1}
+    const y=base-(tower.length+1)*H-40;
+    for(let x=slider.x-slider.w/2;x<slider.x+slider.w/2-1;x+=26){
+     rect(c,x+2,y+3,Math.min(24,slider.x+slider.w/2-x-2),H-6,4,'#fff6d8');
+    }
+   }
+   c.fillStyle='#4a3520';c.font='bold 20px Arial';c.textAlign='center';
+   c.fillText('الصفوف: '+(tower.length-1)+' / '+LAYERS,400,30);
+  }
+
+  if(stage>=5){
+   c.font='110px Arial';c.textAlign='center';c.textBaseline='middle';
+   c.fillText('🧼',400,180);
+  }
+
   requestAnimationFrame(draw);
  }
 
- $('carve').onclick=()=>{
-  if(Math.abs(cursor-center)<=zone){
-   done++;noise(.15,.1,830);tone(420+done*60);
-   $('craftCount').textContent=done+'/5';
-   $('craftStage').textContent=stages[done]||'صابون جاهز';
-   center=170+Math.random()*460;
+ // ---------- التحكم ----------
+ canvas.onpointerdown=e=>{
+  const p=point(e,canvas);pointer=p;
+  const stage0=stage;
+  canvas.setPointerCapture(e.pointerId);
 
-   if(done===5)solved('تعرفت على مراحل صناعة الصابون النابلسي.');
-  }else mistake('اضبط التوقيت وجرب مجدداً.');
+  if(stage0===0){
+   if(Math.hypot((p.x-potX)/potR,(p.y-potY)/(potR*.62))<=1.05){
+    drag=true;last=Math.atan2((p.y-potY)/.62,p.x-potX);
+   }else message('ضع المغرفة داخل الحلّة');
+  }
+
+  if(stage0===1){drag=true;paint(p)}
+
+  if(stage0===2){drag=true;cutLine={x1:p.x,y1:p.y,x2:p.x,y2:p.y}}
+
+  if(stage0===3){
+   const i=stamped.findIndex((_,k)=>{
+    const q=piece(k%PC,Math.floor(k/PC));
+    return p.x>q.x&&p.x<q.x+q.w&&p.y>q.y&&p.y<q.y+q.h;
+   });
+   if(i<0)return;
+   if(i===glow){
+    stamped[i]=true;stampCount++;
+    noise(.12,.12,420);tone(300+stampCount*40,.12);
+    if(stampCount>=stampGoal){next('ختمت القطع بختم المصبنة!');return}
+    pickGlow();
+   }else if(!stamped[i])mistake('اختم القطعة المضيئة فقط');
+  }
+
+  if(stage0===4&&slider)drop();
  };
 
- draw();
+ canvas.onpointermove=e=>{
+  const p=point(e,canvas);pointer=p;
+  if(!drag)return;
+
+  if(stage===0){
+   if(Math.hypot((p.x-potX)/potR,(p.y-potY)/(potR*.62))>1.1)return;
+   const a=Math.atan2((p.y-potY)/.62,p.x-potX);
+   const d=Math.atan2(Math.sin(a-last),Math.cos(a-last));
+   last=a;
+   stir+=Math.min(Math.abs(d),.6);
+   if(stir>=stirGoal){drag=null;next('نضج الصابون! صار جاهزاً للفرد.')}
+  }
+
+  if(stage===1)paint(p);
+
+  if(stage===2&&cutLine){cutLine.x2=p.x;cutLine.y2=p.y}
+ };
+
+ canvas.onpointerup=canvas.onpointercancel=()=>{
+  if(stage===2&&cutLine)cut(cutLine);
+  drag=null;cutLine=null;
+ };
+
+ canvas.onpointerleave=()=>{pointer=null};
+
+ function paint(p){
+  const cw=FW/COLS,ch=FH/ROWS;
+  for(let i=0;i<cells.length;i++){
+   const x=FX+(i%COLS+.5)*cw,y=FY+(Math.floor(i/COLS)+.5)*ch;
+   if(Math.hypot(x-p.x,y-p.y)<42)cells[i]=true;
+  }
+  if(cells.filter(Boolean).length/cells.length>=spreadGoal){
+   drag=null;next('فردت الصابون على أرض المصبنة!');
+  }
+ }
+
+ function cut(l){
+  const len=Math.hypot(l.x2-l.x1,l.y2-l.y1);
+  if(len<40)return;
+  const g=guides.find(g=>!g.done&&(g.v?
+   Math.abs(l.x1-g.p)<cutTol&&Math.abs(l.x2-g.p)<cutTol&&
+   Math.abs(l.y2-l.y1)>FH*.75:
+   Math.abs(l.y1-g.p)<cutTol&&Math.abs(l.y2-g.p)<cutTol&&
+   Math.abs(l.x2-l.x1)>FW*.75));
+  if(!g){mistake('اسحب السكين على الخط المتقطع بدقة ومن أوله إلى آخره');return}
+  g.done=true;noise(.1,.14,1600);tone(520,.1);
+  if(guides.every(g=>g.done))next('قطّعت الصابون إلى قوالب!');
+ }
+
+ function drop(){
+  const top=tower[tower.length-1];
+  const left=Math.max(slider.x-slider.w/2,top.x-top.w/2);
+  const right=Math.min(slider.x+slider.w/2,top.x+top.w/2);
+  const w=right-left;
+
+  if(w<34){
+   mistake('سقط الصف! أعد بناء التنور من البداية.');
+   tower=[{x:400,w:330}];newSlider();return;
+  }
+
+  tower.push({x:(left+right)/2,w});
+  noise(.12,.1,700);tone(360+tower.length*45,.12);
+
+  if(tower.length-1>=LAYERS){
+   slider=null;
+   next('بنيت التنور! سيجف الصابون فيه أسابيع.');
+   return;
+  }
+  newSlider();
+ }
+
+ setStage(0);
+ requestAnimationFrame(draw);
 }
 
 // ==========================================================
@@ -5598,23 +5895,30 @@ function rotationPuzzle(compass=false){
  const values=compass?[2,3,1]:[2,1,3];
  const desired=compass?[0,1,2]:[0,2,1];
  const chars=compass?['↑','→','↓','←']:['★','◆','●','▲'];
+ const cities=['دمشق','عمّان','القدس'];
 
  mini(compass?'🧭 بوصلة القوافل':'🚪 قفل الباب الأخضر',
   compass?'طابق الأسهم باتجاهات المدن التي قصدتها القوافل من نابلس.':
   'دوّر الأقراص لتطابق النقش الموجود على المفتاح.',
   `
   <div class="note" style="text-align:center">
-  <div dir="ltr" style="font-size:31px">
-  ${compass?'دمشق ↑　عمّان →　القدس ↓':'★　●　◆'}
-  </div></div>
-  <div id="rings" dir="ltr"></div>
+  ${compass?
+  `<div dir="rtl" style="font-size:29px">${cities.map((c,i)=>
+   `<span style="unicode-bidi:isolate;display:inline-block;margin:0 16px">${c} ${chars[desired[i]]}</span>`
+  ).join('')}</div>`:
+  '<div dir="ltr" style="font-size:31px">★　●　◆</div>'}
+  </div>
+  <div id="rings" dir="${compass?'rtl':'ltr'}"></div>
   <button id="confirmRings" class="gold">
   ${compass?'تثبيت البوصلة':'فتح الباب'}
   </button>
   `);
 
  function draw(){
-  $('rings').innerHTML=values.map((v,i)=>
+  $('rings').innerHTML=values.map((v,i)=>compass?
+   `<div style="display:inline-flex;flex-direction:column;align-items:center;margin:0 4px">
+   <button data-ring="${i}" class="piece">${chars[v]}</button>
+   <b>${cities[i]}</b></div>`:
    `<button data-ring="${i}" class="piece">${chars[v]}</button>`
   ).join('');
 
@@ -6070,10 +6374,8 @@ function book(final=false){
 // الإعدادات وشهادة النهاية
 // ==========================================================
 
-let restartArm=0;
 function restart(){
- if(Date.now()-restartArm>5000){restartArm=Date.now();notify('اضغط مرة ثانية خلال 5 ثوانٍ لحذف التقدم وبدء مغامرة جديدة');return;}
- {
+ if(confirm('هل تريد حذف التقدم وبدء مغامرة جديدة؟')){
   started=false;
   try{localStorage.removeItem(SAVE)}catch{}
   location.reload();
@@ -6177,7 +6479,7 @@ function ending(){
  <div class="icon">🏆</div>
 
  <div style="border:2px solid #b99856;border-radius:20px;padding:18px">
- <div class="english">NABLUS SECRET</div>
+ <div class="english">SECRET OF THE STAR</div>
  <h2>شهادة حارس تراث نابلس</h2>
  <p>تُمنح هذه الشهادة إلى</p>
 
@@ -6404,6 +6706,9 @@ function press(code){
   case 'Escape':pauseGame();return;
  }
 
+ if(code==='KeyS'||code==='ArrowDown')turnAround(false);
+ if(code==='KeyR'){turnAround(true);return}
+
  keys[code]=true;
 }
 
@@ -6434,6 +6739,8 @@ document.querySelectorAll('[data-key]').forEach(b=>{
 $('bookBtn').onclick=()=>press('KeyB');
 $('pauseBtn').onclick=pauseGame;
 $('viewBtn').onclick=()=>press('KeyV');
+$('turnBtn').onclick=e=>{turnAround();e.currentTarget.blur()};
+$('turnTouch').onclick=()=>turnAround();
 $('hintBtn').onclick=()=>press('KeyH');
 $('interactBtn').onclick=interact;
 
@@ -6471,6 +6778,18 @@ view.addEventListener('wheel',e=>{
 // ==========================================================
 
 let forwardVelocity=0,sideVelocity=0;
+// اتجاه السير على الطريق: 1 للأمام، ‎-1 بعد الاستدارة (S)
+let heading=1,headingAngle=0;
+
+// لفّ الشخصية والكاميرا 180°: الأمام يصير خلفاً والخلف أماماً
+function turnAround(show=true){
+ if(!started||paused||state.free||!(mode==='normal'||mode==='junction'))return;
+ heading*=-1;yaw=0;
+ if(show){
+  tone(520,.08,.04);
+  notify(heading<0?'🔄 استدرت للخلف':'🔄 عدت للاتجاه الأمامي');
+ }
+}
 
 function sideLimit(s){
  if(Math.abs(s-ARCH)<3)return 1.68;
@@ -6559,6 +6878,13 @@ function move(dt){
  let side=Number(!!(keys.KeyD||keys.ArrowRight))-
   Number(!!(keys.KeyA||keys.ArrowLeft));
 
+ // على الطريق: W و S كلاهما مشي للأمام في اتجاه الوجه،
+ // و S تُدير الشخصية للخلف عند الضغط (انظر press)
+ if(!state.free){
+  forward=Number(!!(keys.KeyW||keys.ArrowUp||keys.KeyS||keys.ArrowDown))*heading;
+  side*=heading;
+ }
+
  const magnitude=Math.hypot(forward,side);
  if(magnitude>1){forward/=magnitude;side/=magnitude}
 
@@ -6589,7 +6915,7 @@ function move(dt){
    if(state.st<=.05&&forwardVelocity<-.2){
     state.road='star';
     state.travel=J;state.lateral=sideLimit(J)-.35;
-    forwardVelocity=sideVelocity=0;
+    forwardVelocity=sideVelocity=0;heading=1;
     notify('⭐ عدت إلى سوق خان التجار');
     refresh();
     break;
@@ -6632,6 +6958,7 @@ function move(dt){
       state.lateral>=sideLimit(state.travel)-.3&&sideVelocity>.4){
     state.road='sal';state.st=.7;state.sl=0;
     forwardVelocity=sideVelocity=0;cameraReady=false;
+    heading=1;headingAngle=0;
     if(state.active===A('junction')){
      // اختيار الطريق الأيمن يحل مهمة المفرق
      mode='normal';state.sal.visited=true;
@@ -6743,10 +7070,18 @@ function updateCamera(dt){
 
  const p=playerPosition();p.y=.045+(state.free&&state.active===A('compass')?stairHeight(p.x,p.z):0);
 
- const base=state.road==='sal'?salFrame(state.st).angle:
+ const base0=state.road==='sal'?salFrame(state.st).angle:
   state.free?
   (state.active===A('compass')?PI/2:-PI/2):
   frame(state.travel).angle;
+
+ if(state.free){heading=1;headingAngle=0}
+ else{
+  const want=heading<0?PI:0;
+  headingAngle+=(want-headingAngle)*(1-Math.exp(-7*dt));
+  if(Math.abs(want-headingAngle)<.002)headingAngle=want;
+ }
+ const base=base0+headingAngle;
 
  if(!lastPointer&&!state.free)yaw*=Math.exp(-2.65*dt);
  if(!lastPointer&&!firstPerson)pitch*=Math.exp(-2*dt);
@@ -7022,7 +7357,7 @@ function bakeryPanel(){
  <h2>🍮 كنافة نابلسية</h2>
  <p>الصواني النحاسية خرجت للتو من الفرن! يطلب منك الكنفاني إيصال صحن
  كنافة ساخنة إلى سوق خان التجار عند المفرق قبل أن تبرد.</p>
- <p class="note">⏱️ لديك ${BREAD_LIMIT} ثانية. اركض بالضغط على Shift، وتجنّب عربة الخضار
+ <p class="note">⏱️ لديك ${BREAD_LIMIT} ثانية. اضغط S لتستدير نحو السوق، واركض بالضغط على Shift، وتجنّب عربة الخضار
  والبسطات (كل اصطدام بالعربة يكلفك 3 ثوانٍ).</p>
  <div class="row">
  <button id="breadGo" class="gold">🏃 ابدأ السباق</button>
@@ -7459,7 +7794,7 @@ startScreen();
 $('loading').remove();
 animate();
 
-console.log('NABLUS SECRET — Khan al-Tujjar',{
+console.log('SECRET OF THE STAR — Khan al-Tujjar',{
  salesianLength:SL,
  routeLength:L,
  junction:J,
@@ -7479,7 +7814,7 @@ console.log('NABLUS SECRET — Khan al-Tujjar',{
   $('loading').textContent=
    'تعذر تشغيل اللعبة: '+error.message+
    ' — تأكد من اتصال الإنترنت ودعم WebGL.';
- }else console.error(error.message);
+ }else alert(error.message);
 }
 </script>
 </body>
